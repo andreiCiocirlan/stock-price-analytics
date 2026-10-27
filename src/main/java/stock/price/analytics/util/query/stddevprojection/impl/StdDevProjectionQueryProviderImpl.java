@@ -48,13 +48,13 @@ public class StdDevProjectionQueryProviderImpl implements StdDevProjectionQueryP
                         ) d
                     ),
                     numbered AS (
-                        SELECT ticker, date, high, low, close,
+                        SELECT ticker, date, high, low, close, open,
                                ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY date ASC) AS rn
                         FROM recent_data
                     ),
                     windowed_data AS (
                         SELECT
-                            ticker, date, rn, high, low, close,
+                            ticker, date, rn, high, low, close, open,
                             LAG(low, 1)  OVER w AS low_lag1,
                             LAG(low, 2)  OVER w AS low_lag2,
                             LAG(low, 3)  OVER w AS low_lag3,
@@ -91,12 +91,14 @@ public class StdDevProjectionQueryProviderImpl implements StdDevProjectionQueryP
                             CASE
                                 WHEN p.pivot_type = 'LOW' AND src.source_type = 'WICK'  THEN nh.high
                                 WHEN p.pivot_type = 'LOW' AND src.source_type = 'CLOSE' THEN nh.close
+                                WHEN p.pivot_type = 'LOW' AND src.source_type = 'OPEN' THEN nh.open
                                 WHEN p.pivot_type = 'HIGH' AND src.source_type = 'WICK'  THEN nl.low
                                 WHEN p.pivot_type = 'HIGH' AND src.source_type = 'CLOSE' THEN nl.close
+                                WHEN p.pivot_type = 'HIGH' AND src.source_type = 'OPEN' THEN nl.open
                             END AS point_b_price
                         FROM pivots p
                         CROSS JOIN (VALUES (-3),(-2),(-1),(1),(2),(3)) AS o(offset_days)
-                        CROSS JOIN (VALUES ('WICK'), ('CLOSE')) AS src(source_type)
+                        CROSS JOIN (VALUES ('WICK'), ('CLOSE'), ('OPEN')) AS src(source_type)
                         LEFT JOIN numbered nh ON nh.ticker = p.ticker AND nh.rn = p.pivot_rn + o.offset_days
                         LEFT JOIN numbered nl ON nl.ticker = p.ticker AND nl.rn = p.pivot_rn + o.offset_days
                     ),
