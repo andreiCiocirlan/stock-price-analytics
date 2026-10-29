@@ -132,11 +132,6 @@ export function addProjectionBandsSVG(chart, projections) {
         const y4 = yAxis.toPixels(proj.proj40);
         const y45 = yAxis.toPixels(proj.proj45);
 
-        chart.renderer.text('0', rectX - 4, y0 + 4)
-            .css({ color: '#FFFFFF', fontSize: '10px', fontWeight: 'bold' })
-            .attr({ align: 'right', 'text-anchor': 'end', zIndex: 20 })
-            .add(group);
-
         chart.renderer.text(proj.pivotType === 'HIGH' ? '-4' : '4', rectX - 4, y4 + 4)
             .css({ color: '#FFFFFF', fontSize: '10px', fontWeight: 'bold' })
             .attr({ align: 'right', 'text-anchor': 'end', zIndex: 20 })
@@ -162,6 +157,11 @@ export function addProjectionBandsSVG(chart, projections) {
 
         // Line at 4.5 level
         chart.renderer.path(['M', x1, y45, 'L', x2, y45])
+            .attr({ stroke: '#000000', 'stroke-width': 2, zIndex: 15 })
+            .add(group);
+
+        // Line at 4 level
+        chart.renderer.path(['M', x1, y4, 'L', x2, y4])
             .attr({ stroke: '#000000', 'stroke-width': 2, zIndex: 15 })
             .add(group);
     });
