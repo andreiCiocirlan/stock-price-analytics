@@ -96,6 +96,35 @@ export function updateOHLCChart(stockData, timeFrame, projections) {
                 chartConfig.rangeSelector = rangeSelect;
                 chartConfig.title = { text: `${stockData.ticker} (${normalizedTimeframe})` };
 
+                Highcharts.wrap(
+                    Highcharts.Axis.prototype,
+                    'drawCrosshair',
+                    function (proceed, e, point) {
+
+                        const originalLabelAlign = this.labelAlign;
+
+                        // For a right-side Y axis, tell the crosshair
+                        // that it is allowed to extend to the right edge
+                        // of the chart instead of being constrained to
+                        // the plot area.
+                        if (
+                            !this.horiz &&
+                            this.opposite &&
+                            this.crosshair &&
+                            this.crosshair.label &&
+                            this.crosshair.label.enabled
+                        ) {
+                            this.labelAlign = 'left';
+                        }
+
+                        // Let Highcharts do its normal crosshair rendering.
+                        proceed.call(this, e, point);
+
+                        // Restore Highcharts' original value.
+                        this.labelAlign = originalLabelAlign;
+                    }
+                );
+
                 chart = Highcharts.stockChart('ohlc-container', chartConfig);
 
                 ohlcContainer = document.getElementById('ohlc-container');
