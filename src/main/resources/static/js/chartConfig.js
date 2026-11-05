@@ -17,11 +17,8 @@ const xAxisCrosshairLabelConfig = {
 	style: {
 		color: '#FFFFFF',
 		fontWeight: 'bold',
-        fontSize: '14px',
-		padding: '5px 10px'
-	},
-	verticalAlign: 'top',
-	y: -10
+        fontSize: '12px'
+	}
 };
 
 const xAxisCrosshairConfig = {
@@ -228,7 +225,7 @@ export function getChartConfig(stockData, priceData, projections, timeFrame) {
                 	style: {
                 		color: '#FFFFFF',
                         fontWeight: 'bold',
-                		fontSize: '14px'
+                		fontSize: '12px'
                 	}
                 }
 			},
