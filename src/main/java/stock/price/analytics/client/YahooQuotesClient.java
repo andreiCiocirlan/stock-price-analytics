@@ -25,8 +25,10 @@ public class YahooQuotesClient {
     private static final String V7_FINANCE = "/v7/finance";
 
     private final RestClient restClient;
-    private String COOKIE_FC_YAHOO = "A3=d=AQABBOnlcGkCEHdoCk2-i8zNajDWzRMSlfcFEgABAQEpcml6afF3ziMAAAAAgA&S=AQAAAgHfzgCRNADaQ3YuHkqHRts";
-    private String CRUMB_COOKIE = "ztjAVP7wZ61";
+    private String COOKIE_FC_YAHOO = "A3=d=AQABBG19CGsCEESaEAws2DHQk8_UWEDH2CgFEgABAQHACWsRa_F3ziMAAAAAgA&S=AQAAAlvBC_2kilPmdKdwRE7uhqg";
+    private String CRUMB_COOKIE = "aaEwn/mrZqt";
+    // https://query2.finance.yahoo.com/v1/test/getcrumb and then add crumb below
+    // F12 before accessing getCrumb to get A3 cookie -> A3=d=...
 
     public List<String> quotePricesFor(List<String> tickers) {
         int maxTickersPerRequest = 1700;
