@@ -77,6 +77,7 @@ public sealed abstract class AbstractPrice implements BusinessEntity permits Dai
     public abstract void updateStock(Stock stock);
 
     public void convertFrom(DailyPrice dailyPrice, Double previousClose) {
+        this.setOpen(dailyPrice.getOpen());
         this.setClose(dailyPrice.getClose());
         this.setLow(Math.min(getLow(), dailyPrice.getLow()));
         this.setHigh(Math.max(getHigh(), dailyPrice.getHigh()));
